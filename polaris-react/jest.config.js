@@ -1,5 +1,8 @@
 module.exports = {
   moduleNameMapper: {
+    '^@shopify/polaris-tokens$':
+      '<rootDir>/src/mocks/polaris-tokens.js',
+    '^@shopify/polaris-icons$': '<rootDir>/../polaris-icons/src/index.ts',
     '^tests/(.*)': '<rootDir>/tests/$1',
   },
   setupFiles: ['<rootDir>/tests/setup/environment.ts'],

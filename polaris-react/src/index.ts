@@ -260,6 +260,9 @@ export {MediaCard} from './components/MediaCard';
 export {Modal} from './components/Modal';
 export type {ModalProps} from './components/Modal';
 
+export {SmartCartDrawer} from './components/SmartCartDrawer';
+export type {SmartCartDrawerProps} from './components/SmartCartDrawer';
+
 export {Navigation, isNavigationItemActive} from './components/Navigation';
 export type {
   NavigationProps,
