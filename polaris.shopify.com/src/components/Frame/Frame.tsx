@@ -27,8 +27,10 @@ function Frame({darkMode, children}: Props) {
   const [navIsVisible, setNavIsVisible] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const {asPath} = useRouter();
+  const {asPath, pathname} = useRouter();
   const [isMounted, setIsMounted] = useState(false);
+
+  const isHomePage = pathname === '/';
 
   useEffect(() => setIsMounted(true), []);
 
@@ -94,16 +96,18 @@ function Frame({darkMode, children}: Props) {
 
   return (
     <>
-      <div className={styles.PolarisUnifiedCta}>
-        <div>
-          <a href="https://shopify.dev/beta/next-gen-dev-platform/polaris">
-            {icons.Polaris()}
-            <strong>Introducing Polaris</strong> - Unified and for the web.{' '}
-            <span className={styles.ReleaseCandidate}>Release Candidate</span>
-            <Icon source={ArrowRightIcon} />
-          </a>
+      {!isHomePage && (
+        <div className={styles.PolarisUnifiedCta}>
+          <div>
+            <a href="https://shopify.dev/beta/next-gen-dev-platform/polaris">
+              {icons.Polaris()}
+              <strong>Introducing Polaris</strong> - Unified and for the web.{' '}
+              <span className={styles.ReleaseCandidate}>Release Candidate</span>
+              <Icon source={ArrowRightIcon} />
+            </a>
+          </div>
         </div>
-      </div>
+      )}
       <div className={styles.Header}>
         {showSkipToContentLink && (
           <a className={styles.SkipToContentLink} href="#main">
@@ -111,17 +115,19 @@ function Frame({darkMode, children}: Props) {
           </a>
         )}
 
-        <button
-          id="menu-button"
-          aria-label="Open menu"
-          aria-controls={NAV_ID}
-          aria-expanded={navIsVisible}
-          onClick={() => setNavIsVisible(true)}
-          ref={menuButtonRef}
-          className={styles.NavToggle}
-        >
-          <NavToggleIcon />
-        </button>
+        {!isHomePage && (
+          <button
+            id="menu-button"
+            aria-label="Open menu"
+            aria-controls={NAV_ID}
+            aria-expanded={navIsVisible}
+            onClick={() => setNavIsVisible(true)}
+            ref={menuButtonRef}
+            className={styles.NavToggle}
+          >
+            <NavToggleIcon />
+          </button>
+        )}
 
         <Link href="/" className={styles.Logo}>
           <Image
@@ -147,28 +153,30 @@ function Frame({darkMode, children}: Props) {
       </div>
 
       <div className={styles.NavAndContent}>
-        <nav
-          className={className(styles.Nav, navIsVisible && styles.isVisible)}
-          id={NAV_ID}
-        >
-          <ul>
-            <NavItem
-              nav={nav}
-              level={0}
-              handleLinkClick={() => setNavIsVisible(false)}
-              handleShiftTabOnFirstLink={handleShiftTabPress}
-            />
-          </ul>
-          <button
-            ref={closeButtonRef}
-            aria-label="Close menu"
-            className={styles.CloseButton}
-            onClick={handleCloseMenu}
-            onKeyDown={handleCloseButtonKeyDown}
+        {!isHomePage && (
+          <nav
+            className={className(styles.Nav, navIsVisible && styles.isVisible)}
+            id={NAV_ID}
           >
-            <CloseIcon />
-          </button>
-        </nav>
+            <ul>
+              <NavItem
+                nav={nav}
+                level={0}
+                handleLinkClick={() => setNavIsVisible(false)}
+                handleShiftTabOnFirstLink={handleShiftTabPress}
+              />
+            </ul>
+            <button
+              ref={closeButtonRef}
+              aria-label="Close menu"
+              className={styles.CloseButton}
+              onClick={handleCloseMenu}
+              onKeyDown={handleCloseButtonKeyDown}
+            >
+              <CloseIcon />
+            </button>
+          </nav>
+        )}
         <div className={styles.PageContent}>{children}</div>
       </div>
     </>
