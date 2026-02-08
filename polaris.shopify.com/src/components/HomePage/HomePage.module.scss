@@ -2,8 +2,30 @@
 @import '../../styles/variables.scss';
 @import '../../styles/mixins.scss';
 
-.HomePage {
+.LandingPage {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text);
   padding-bottom: var(--header-margin);
+}
+
+.Container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%;
+}
+
+section {
+  padding: 5rem 0;
+
+  h2 {
+    font-size: var(--font-size-1000);
+    font-weight: var(--font-weight-700);
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-strong);
+  }
 }
 
 .Hero {
@@ -14,15 +36,23 @@
   background-position: 58.5% 33%;
 
   @media screen and (max-width: $breakpointDesktop) {
-    font-size: var(--font-size-1300);
     background-position: right center;
   }
 
   @media screen and (max-width: $breakpointMobile) {
-    padding: 40vw 0 2rem;
-    background-size: 60% auto;
-    background-repeat: no-repeat;
-    background-position: left 1rem;
+    padding: 15vw 0 2rem;
+    background-size: cover;
+    background-position: center bottom;
+    background-image: none;
+  }
+
+  .Text {
+    max-width: 50%;
+
+    @media screen and (max-width: $breakpointMobile) {
+      max-width: 100%;
+      text-align: center;
+    }
   }
 
   h1 {
@@ -47,44 +77,222 @@
     letter-spacing: var(--letter-spacing-600);
     max-width: 20em;
     color: var(--text-strong);
+    margin-bottom: 2rem;
 
     @media screen and (max-width: $breakpointMobile) {
       font-size: var(--font-size-600);
+      margin-left: auto;
+      margin-right: auto;
     }
   }
 }
 
-.EntryPoints {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 2rem;
+.HeroActions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
 
-  @media screen and (max-width: $breakpointDesktop) {
-    grid-template-columns: 1fr 1fr;
+  @media screen and (max-width: $breakpointMobile) {
+    justify-content: center;
   }
+}
+
+.PrimaryButton, .SecondaryButton, .PricingButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius-200);
+  font-weight: var(--font-weight-600);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: var(--font-size-400);
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.PrimaryButton {
+  background-color: var(--primary);
+  color: #fff;
+
+  &:hover {
+    opacity: 0.9;
+    color: #fff;
+  }
+
+  svg {
+    fill: currentColor;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.SecondaryButton {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text);
+
+  &:hover {
+    background-color: var(--surface-subdued);
+    color: var(--text-strong);
+  }
+}
+
+.Features {
+  background-color: var(--surface-subdued);
+}
+
+.Grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
 
   @media screen and (max-width: $breakpointTablet) {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
   }
 }
 
-.EntryPoint {
-  display: block;
+.FeatureCard {
+  background: var(--surface);
+  padding: 2rem;
+  border-radius: var(--border-radius-400);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid var(--border-color);
 
   h3 {
-    @include heading-2;
-    margin-bottom: 0.33rem;
-  }
-
-  &:hover {
-    h3 {
-      text-decoration: underline;
-    }
+    font-size: var(--font-size-600);
+    font-weight: var(--font-weight-600);
+    margin-bottom: 1rem;
+    color: var(--text-strong);
   }
 
   p {
-    font-size: var(--font-size-500);
+    color: var(--text-subdued);
+    font-size: var(--font-size-400);
+  }
+}
+
+.Testimonials {
+  background-color: var(--surface);
+
+  .Grid {
+    grid-template-columns: 1fr 1fr;
+    @media screen and (max-width: $breakpointTablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.TestimonialCard {
+  background: var(--surface-subdued);
+  padding: 2.5rem;
+  border-radius: var(--border-radius-400);
+
+  blockquote {
+    font-size: var(--font-size-600);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: var(--text-strong);
+    line-height: 1.4;
+  }
+
+  cite {
+    display: block;
+    font-weight: var(--font-weight-600);
     color: var(--text);
+    font-style: normal;
+  }
+}
+
+.Pricing {
+  background-color: var(--surface-subdued);
+}
+
+.PricingCard {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-400);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  &.Highlight {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary);
+    position: relative;
+    z-index: 1;
+  }
+
+  h3 {
+    font-size: var(--font-size-600);
+    font-weight: var(--font-weight-700);
+    margin-bottom: 1rem;
+    color: var(--text-strong);
+  }
+
+  .Price {
+    font-size: var(--font-size-1200);
+    font-weight: var(--font-weight-700);
+    margin-bottom: 2rem;
+    color: var(--text-strong);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem 0;
+    flex: 1;
+
+    li {
+      margin-bottom: 0.75rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+
+      &:before {
+        content: "✓";
+        margin-right: 0.75rem;
+        color: var(--primary);
+        font-weight: bold;
+      }
+    }
+  }
+
+  .PricingButton {
+    text-align: center;
+    background-color: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    width: 100%;
+
+    &:hover {
+      background-color: var(--surface-subdued);
+    }
+  }
+
+  &.Highlight .PricingButton {
+    background-color: var(--primary);
+    color: #fff;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.Footer {
+  padding: 3rem 0;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-subdued);
+  background: var(--surface);
+
+  p {
+    font-size: var(--font-size-300);
   }
 }
